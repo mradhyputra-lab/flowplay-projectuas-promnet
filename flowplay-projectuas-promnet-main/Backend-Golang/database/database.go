@@ -15,7 +15,7 @@ var DB *gorm.DB
 
 func InitDB() {
 	dsn := fmt.Sprintf(
-		"%s:%s@tcp(%s:%s)/%s?charset=utf8mb4&parseTime=True&loc=Local",
+		"%s:%s@tcp(%s:%s)/%s?charset=utf8mb4&parseTime=True&loc=Local&tls=true",
 		config.GetEnv("DB_USER", "root"),
 		config.GetEnv("DB_PASSWORD", ""),
 		config.GetEnv("DB_HOST", "localhost"),
