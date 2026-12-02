@@ -14,14 +14,24 @@ import (
 var DB *gorm.DB
 
 func InitDB() {
+	dbUser := config.GetEnv("DB_USER", "root")
+	dbPass := config.GetEnv("DB_PASSWORD", "")
+	dbHost := config.GetEnv("DB_HOST", "localhost")
+	dbPort := config.GetEnv("DB_PORT", "3306")
+	dbName := config.GetEnv("DB_NAME", "flowplay_db")
+
+	log.Printf("Debug DB Config -> host=%s port=%s user=%s db=%s pass_len=%d",
+		dbHost, dbPort, dbUser, dbName, len(dbPass))
+
 	dsn := fmt.Sprintf(
 		"%s:%s@tcp(%s:%s)/%s?charset=utf8mb4&parseTime=True&loc=Local&tls=true",
-		config.GetEnv("DB_USER", "root"),
-		config.GetEnv("DB_PASSWORD", ""),
-		config.GetEnv("DB_HOST", "localhost"),
-		config.GetEnv("DB_PORT", "3306"),
-		config.GetEnv("DB_NAME", "flowplay_db"),
+		dbUser,
+		dbPass,
+		dbHost,
+		dbPort,
+		dbName,
 	)
+
 	var err error
 	DB, err = gorm.Open(mysql.Open(dsn), &gorm.Config{})
 	if err != nil {
